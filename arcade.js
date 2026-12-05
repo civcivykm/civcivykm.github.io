@@ -291,8 +291,20 @@
   }
   const stars = (x, w, h, n, a) => { for (let i = 0; i < n; i++) { x.fillStyle = `rgba(255,255,255,${(a || 0.5) * (0.3 + rnd() * 0.7)})`; const s = 1 + rnd() * 3; x.fillRect(rnd() * w, rnd() * h, s, s); } };
 
-  function makeScreen(parent, sw, sh, x, y, z, rotX) {
+  // the screen and its bezel share one group, so the bezel's opening always fits the screen exactly
+  function makeScreen(parent, sw, sh, x, y, z, rotX, bez) {
     const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.x = rotX || 0; parent.add(grp);
+    if (bez) {
+      const mx = bez.mx == null ? bez.m : bez.mx, my = bez.my == null ? bez.m : bez.my;
+      const bw = sw + 2 * mx, bh = sh + 2 * my, cw = 512, ch = Math.round(512 * bh / bw), k = cw / bw;
+      const inner = [mx * k, my * k, sw * k, sh * k];
+      const mat = boxArtMat((c, w, h) => {
+        c.fillStyle = bez.fill || '#09080e'; c.fillRect(0, 0, w, h);
+        if (bez.paint) bez.paint(c, w, h, inner, k);
+        else if (bez.trim) { c.strokeStyle = bez.trim; c.lineWidth = 3; c.strokeRect(inner[0] - 2, inner[1] - 2, inner[2] + 4, inner[3] + 4); }
+      }, cw, ch);
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat); grp.add(b);
+    }
     const attractC = document.createElement('canvas'); attractC.width = 512; attractC.height = 384;
     const contentC = document.createElement('canvas'); contentC.width = 1024; contentC.height = 768;
     const attractT = new THREE.CanvasTexture(attractC), contentT = new THREE.CanvasTexture(contentC);
@@ -340,12 +352,15 @@
       g.add(new THREE.Mesh(extrudeSide(prof, W), [side, gloss(0x111018)]));
       [-1, 1].forEach(s => { box(0.025, 0.86, 0.04, gloss(0xff5fa2, 0.3), s * W / 2, 0.43, 0.41, g); box(0.025, 0.3, 0.04, gloss(0xff5fa2, 0.3), s * W / 2, 1.91, 0.51, g); });
       const tilt = Math.atan2(0.14, 0.6);
-      const bez = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.64), boxArtMat((x, w, h) => {
-        x.fillStyle = '#0c0a14'; x.fillRect(0, 0, w, h);
-        ['#ff5fa2', '#ffd166', '#2ee6d6'].forEach((c, i) => { x.strokeStyle = c; x.lineWidth = 6; x.strokeRect(10 + i * 12, 10 + i * 12, w - 20 - i * 24, h - 20 - i * 24); });
-      }, 512, 364));
-      bez.position.set(0, 1.4, 0.292); bez.rotation.x = -tilt; g.add(bez);
-      const S = makeScreen(g, 0.7, 0.525, 0, 1.41, 0.293, -tilt);
+      const S = makeScreen(g, 0.7, 0.525, 0, 1.4, 0.292, -tilt, { mx: 0.1, my: 0.055, paint: (c, w, h, r) => {
+        // three coloured frames, the innermost one hugging the screen edge
+        const band = Math.min(r[0], r[1]) / 3;
+        ['#ff5fa2', '#ffd166', '#2ee6d6'].forEach((col, i) => {
+          const lw = band * 0.55, o = band * (2 - i) + lw / 2;
+          c.strokeStyle = col; c.lineWidth = lw;
+          c.strokeRect(r[0] - o, r[1] - o, r[2] + 2 * o, r[3] + 2 * o);
+        });
+      } });
       const mq = makeMarquee(g, 0.92, 0, 1.91, 0.524, 0);
       const st = joystick(g, col, -0.24, 1.075, 0.52); button(g, '#ffd166', 0.08, 1.09, 0.52); button(g, '#2ee6d6', 0.2, 1.09, 0.5);
       button(g, '#ffffff', -0.06, 1.1, 0.42, 0.016); button(g, '#ffffff', 0.02, 1.1, 0.42, 0.016);
@@ -372,8 +387,7 @@
       box(1.38, 0.1, 0.5, gloss(0x111018), 0, 2.12, -0.74, g);          // hood
       box(1.26, 0.34, 0.12, gloss(0x111018), 0, 2.34, -0.82, g);         // marquee box
       const mq = makeMarquee(g, 1.16, 0, 2.34, -0.757, 0);
-      box(1.0, 0.8, 0.02, M.black, 0, 1.47, -0.495, g);                  // bezel
-      const S = makeScreen(g, 0.88, 0.66, 0, 1.49, -0.462, -0.06);
+      const S = makeScreen(g, 0.88, 0.66, 0, 1.49, -0.47, -0.06, { m: 0.06, trim: col });
       const dash = box(1.3, 0.16, 0.5, gloss(0x111018), 0, 0.86, -0.28, g); dash.rotation.x = 0.28;
       const w = new THREE.Group(); w.position.set(0, 1.02, -0.02); w.rotation.x = -1.05; g.add(w);
       w.add(new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.026, 12, 40), gloss(0x1a1a1a, 0.5)));
@@ -407,8 +421,7 @@
       }, { roughness: 0.18, envMapIntensity: 0.8 });
       g.add(new THREE.Mesh(extrudeSide(prof, W), [side, gloss(0xf4f2ee, 0.18)]));
       const tilt = Math.atan2(0.24, 0.76);
-      const bez = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 0.76), M.black); bez.position.set(0, 1.19, 0.104); bez.rotation.x = -tilt; g.add(bez);
-      const S = makeScreen(g, 0.8, 0.6, 0, 1.2, 0.106, -tilt);
+      const S = makeScreen(g, 0.8, 0.6, 0, 1.19, 0.104, -tilt, { mx: 0.07, my: 0.06, trim: col });
       box(W + 0.01, 0.06, 0.04, gloss(new THREE.Color(col).getHex(), 0.3), 0, 0.745, 0.6, g);
       const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.38), boxArtMat((x, w, h) => { x.fillStyle = '#1b1530'; x.fillRect(0, 0, w, h); x.fillStyle = '#ff5fa233'; x.fillRect(0, h - 30, w, 30); }, 512, 200));
       panel.rotation.x = -Math.PI / 2 + 0.05; panel.position.set(0, 0.802, 0.41); g.add(panel);
@@ -435,7 +448,7 @@
       box(0.74, 0.02, 1.02, M.black, 0, 0.7, 0, g);
       const glass = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.012, 1.04), new THREE.MeshStandardMaterial({ color: 0xcfe9ff, transparent: true, opacity: 0.18, roughness: 0.02, metalness: 0.3, depthWrite: false }));
       glass.position.y = 0.74; g.add(glass);
-      const S = makeScreen(g, 0.56, 0.42, 0, 0.712, 0, -Math.PI / 2);
+      const S = makeScreen(g, 0.56, 0.42, 0, 0.712, 0, -Math.PI / 2, { m: 0.03, trim: col });
       const st = joystick(g, col, -0.18, 0.712, 0.38); button(g, '#ff5fa2', 0.1, 0.72, 0.38); button(g, '#ffd166', 0.2, 0.72, 0.36);
       const st2 = joystick(g, '#ff5fa2', 0.18, 0.712, -0.38); button(g, col, -0.1, 0.72, -0.38); button(g, '#ffd166', -0.2, 0.72, -0.36);
       stool(g, 0, 0.88, 0.48, 0x2a1656); stool(g, 0, -0.88, 0.48, 0x2a1656);
@@ -485,7 +498,7 @@
       const bbArt = artMat([[-0.12, 0], [0.12, 0], [0.12, 0.8], [-0.12, 0.8]], (x, w, h) => { x.fillStyle = '#0f2a4a'; x.fillRect(0, 0, w, h); x.fillStyle = '#5ec8ff'; x.fillRect(0, h * 0.1, w, 10); x.fillRect(0, h * 0.85, w, 10); });
       const bb = new THREE.Mesh(extrudeSide([[-0.12, 0], [0.12, 0], [0.12, 0.8], [-0.12, 0.8]], 0.74), [bbArt, navy]); bb.position.set(0, 1.05, -0.6); g.add(bb);
       box(0.68, 0.74, 0.01, M.black, 0, 1.45, -0.475, g);
-      const S = makeScreen(g, 0.6, 0.45, 0, 1.38, -0.47, 0);
+      const S = makeScreen(g, 0.6, 0.45, 0, 1.38, -0.466, 0, { m: 0.03, trim: col });
       const mq = makeMarquee(g, 0.6, 0, 1.72, -0.467, 0);
       [-1, 1].forEach(s => box(0.02, 0.8, 0.02, glowMat(col), s * 0.375, 1.45, -0.475, g));
       return { S, mq, bias: 0, anim: t => {
@@ -634,22 +647,26 @@
     else if (poster.complete && poster.naturalWidth) x.drawImage(poster, a, b, w, h);
   }
 
+  const BODY = document.createElement('canvas'); BODY.width = W; BODY.height = H;
   const DRAW = {
     about(x, c, col) {
       const T = L().about;
       if (c.page === 0) {
         head(x, L().names.about, col, c);
-        x.fillStyle = col; x.fillRect(PAD - 8, 160 - 8, 336, 336);
-        if (photo.complete && photo.naturalWidth) { const s = Math.min(photo.naturalWidth, photo.naturalHeight); x.drawImage(photo, (photo.naturalWidth - s) / 2, 0, s, s, PAD, 160, 320, 320); }
-        x.font = '700 44px "Space Grotesk", Rubik, sans-serif'; x.fillStyle = '#fff'; x.textBaseline = 'top';
-        const nl = wrap(x, T.name, 540); nl.forEach((l, i) => x.fillText(l, 420, 156 + i * 50));
-        const yr = 156 + nl.length * 50 + 6;
-        x.font = '500 30px "Space Grotesk", sans-serif'; x.fillStyle = col; x.fillText(T.role, 420, yr);
-        para(x, T.text, 420, yr + 56, 548, H - yr - 56 - 60, 26, '#ece8ff');
+        const ps = 340;
+        x.fillStyle = col; x.fillRect(PAD - 8, 164 - 8, ps + 16, ps + 16);
+        if (photo.complete && photo.naturalWidth) { const s = Math.min(photo.naturalWidth, photo.naturalHeight); x.drawImage(photo, (photo.naturalWidth - s) / 2, 0, s, s, PAD, 164, ps, ps); }
+        const tx = PAD + ps + 44, tw = W - PAD - tx;
+        x.font = '700 46px "Space Grotesk", Rubik, sans-serif'; x.fillStyle = '#fff'; x.textBaseline = 'top';
+        const nl = wrap(x, T.name, tw); nl.forEach((l, i) => x.fillText(l, tx, 160 + i * 52));
+        const yr = 160 + nl.length * 52 + 6;
+        x.font = '500 31px "Space Grotesk", sans-serif'; x.fillStyle = col; x.fillText(T.role, tx, yr);
+        const yb = para(x, T.text, tx, yr + 58, tw, H - 40 - (yr + 58), 30, '#ece8ff');
+        return Math.max(yb, 164 + ps + 8);
       } else {
         head(x, T.t2, col, c);
         const y = para(x, T.text2, PAD, 160, W - PAD * 2, 260, 31, '#ece8ff');
-        bullets(x, T.facts, PAD, Math.max(y + 34, 440), W - PAD * 2, 29, col, 8);
+        return bullets(x, T.facts, PAD, y + 40, W - PAD * 2, 30, col, 10);
       }
     },
     projects(x, c, col) {
@@ -659,9 +676,10 @@
         drawVideoInto(x, PAD, 150, W - PAD * 2, (W - PAD * 2) * 9 / 16);
         x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(PAD, 150, W - PAD * 2, (W - PAD * 2) * 9 / 16);
         x.font = '500 28px "Space Grotesk", sans-serif'; x.fillStyle = '#ffffffcc'; x.textBaseline = 'top'; x.fillText('▶ ' + T.caption, PAD, 150 + (W - PAD * 2) * 9 / 16 + 18);
+        return H;
       } else if (c.page === 1) {
         const y = para(x, T.desc, PAD, 156, W - PAD * 2, 220, 31, '#ece8ff');
-        bullets(x, T.bullets, PAD, y + 30, W - PAD * 2, 29, col, 10);
+        return bullets(x, T.bullets, PAD, y + 34, W - PAD * 2, 30, col, 12);
       } else {
         x.font = '500 30px "Space Grotesk", sans-serif'; x.fillStyle = col; x.textBaseline = 'top'; x.fillText(T.t3, PAD, 150);
         let cy = chips(x, ['Three.js', 'WebGL', 'MagicaVoxel', 'Node.js', 'Express', 'SQLite', 'JWT', 'bcrypt', 'Render'], PAD, 200, W - PAD * 2, col, 30);
@@ -670,6 +688,7 @@
           x.font = '500 28px "Space Grotesk", sans-serif'; x.fillStyle = col; x.fillText(a, PAD, cy);
           x.font = '500 32px Rubik, sans-serif'; x.fillStyle = '#fff'; x.fillText(b, PAD, cy + 40); cy += 110;
         });
+        return cy - 30;
       }
     },
     experience(x, c, col) {
@@ -683,6 +702,7 @@
         x.font = '500 28px Rubik, sans-serif'; x.fillStyle = '#c9c0ea'; x.fillText(e[2], PAD + 30, y + 96);
         para(x, e[3], PAD + 30, y + 144, W - PAD * 2 - 30, 116, 26, '#ece8ff');
       });
+      return 154 + (items.length - 1) * 296 + 262;
     },
     skills(x, c, col) {
       head(x, L().names.skills, col, c);
@@ -692,6 +712,7 @@
         x.textBaseline = 'top'; x.font = '500 32px "Space Grotesk", sans-serif'; x.fillStyle = col; x.fillText(t, a + 24, b + 20);
         chips(x, items, a + 24, b + 76, w - 48, col, 25, '#211a46');
       });
+      return H;
     },
     contact(x, c, col) {
       const T = L().contact;
@@ -703,11 +724,18 @@
         x.textBaseline = 'middle'; x.font = '500 30px "Space Grotesk", sans-serif'; x.fillStyle = col; x.fillText(a, PAD + 26, yy + 38);
         x.font = '500 30px Rubik, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'right'; x.fillText(b, W - PAD - 26, yy + 38); x.textAlign = 'left';
       });
+      return Math.max(y + 26, 330) + T.rows.length * 92;
     }
   };
   function drawContent(c) {
-    const x = c.contentC.getContext('2d'), col = c.def.color;
-    bg(x, col); DRAW[c.def.id](x, c, col); finish(x);
+    const x = c.contentC.getContext('2d'), col = c.def.color, t = BODY.getContext('2d');
+    t.clearRect(0, 0, W, H);
+    const bottom = Math.min(H, DRAW[c.def.id](t, c, col) || H), top = 136, room = H - 40 - top;
+    const off = Math.max(0, Math.round((room - (bottom - top)) / 2));
+    bg(x, col);
+    x.drawImage(BODY, 0, 0, W, top, 0, 0, W, top);
+    x.drawImage(BODY, 0, top, W, H - top, 0, top + off, W, H - top);
+    finish(x);
     c.contentT.needsUpdate = true;
   }
   // idle "attract mode": title, little pixel sprites and a blinking prompt
