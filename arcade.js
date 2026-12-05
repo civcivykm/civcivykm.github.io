@@ -42,7 +42,7 @@
         ['Eyl 2024 – devam', 'Web Tasarımı ve Kodlama', 'Trakya Üniversitesi', 'Arayüz tasarımı, modern web standartları ve full-stack projeler.'],
         ['Tem 2023 – Tem 2026', 'Müşteri Temsilcisi', 'Turkcell Global Bilgi', "Galatasaray'ın online satış kanalları için telefon ve yazılı destek; sorun çözme ve süreç takibi."],
         ['Eyl 2021 – Şub 2022', 'Grafik Tasarım ve E-Ticaret Stajyeri', 'Motiker', 'Motosiklet kaplama ve T-shirt grafikleri, motiker.com ve pazaryeri operasyonları.'],
-        ['Eyl 2018 – Haz 2022', 'E-Ticaret Operasyon Sorumlusu', 'Balkan E-Ticaret', 'Ev tekstili mağazaları: ürün listeleme, stok, fiyatlandırma, sipariş ve iade.']
+        ['Eyl 2018 – Haz 2022', 'E-Ticaret Operasyon Sorumlusu', 'Balkan E-Ticaret', 'Lise yıllarında yarı zamanlı: pazaryeri ürün listeleme ve sipariş süreçleri.']
       ],
       skills: [['Frontend ve 3D', ['JavaScript', 'Three.js', 'WebGL', 'HTML5', 'CSS3', 'Phaser.js', 'Vite']], ['Backend', ['Node.js', 'Express.js', 'SQLite', 'SQL', 'REST API', 'JWT', 'Firebase']], ['Tasarım ve araçlar', ['MagicaVoxel', 'Figma', 'Git ve GitHub', 'Render', 'CapCut']], ['İnsan tarafı', ['Problem çözme', 'Müşteri iletişimi', 'Takım çalışması', 'Hızlı adaptasyon']]],
       contact: {
@@ -74,7 +74,7 @@
         ['Sep 2024 – now', 'Web Design and Coding', 'Trakya University', 'Interface design, modern web standards and full-stack projects.'],
         ['Jul 2023 – Jul 2026', 'Customer Representative', 'Turkcell Global Bilgi', "Phone and written support for Galatasaray's online sales channels; solving problems and following up cases."],
         ['Sep 2021 – Feb 2022', 'Graphic Design & E-Commerce Intern', 'Motiker', 'Motorcycle wrap and T-shirt graphics, motiker.com and marketplace operations.'],
-        ['Sep 2018 – Jun 2022', 'E-Commerce Operations Officer', 'Balkan E-Ticaret', 'Home-textile stores: listings, stock, pricing, orders and returns.']
+        ['Sep 2018 – Jun 2022', 'E-Commerce Operations Officer', 'Balkan E-Ticaret', 'Part-time during high school: marketplace listings and orders.']
       ],
       skills: [['Frontend & 3D', ['JavaScript', 'Three.js', 'WebGL', 'HTML5', 'CSS3', 'Phaser.js', 'Vite']], ['Backend', ['Node.js', 'Express.js', 'SQLite', 'SQL', 'REST API', 'JWT', 'Firebase']], ['Design & tools', ['MagicaVoxel', 'Figma', 'Git & GitHub', 'Render', 'CapCut']], ['People side', ['Problem solving', 'Customer communication', 'Teamwork', 'Fast adaptation']]],
       contact: {
