@@ -12,7 +12,6 @@
 
   /* ===================== content ===================== */
   const LINKS = {
-    cv: () => (APP.lang === 'en' ? 'cv-en.pdf' : 'cv-tr.pdf'),
     play: () => 'https://adventure-run.onrender.com',
     code: () => 'https://github.com/civcivykm/adventure_run',
     mail: () => 'mailto:oykumcoban19@gmail.com',
@@ -21,10 +20,10 @@
   };
   const TXT = {
     tr: {
-      hintTouch: 'Portfolyo · bir makineye dokun', tagline: 'PORTFOLYO  ·  WEB & OYUN GELİŞTİRİCİ', read: 'Büyük yazıyla oku', press: 'İNCELE', pressTouch: 'DOKUN', sub: 'web & oyun geliştirici',
+      hintTouch: 'Portfolyo · kaydır ve dokun', tagline: 'PORTFOLYO  ·  WEB & OYUN GELİŞTİRİCİ', read: 'Büyük yazıyla oku', press: 'İNCELE', pressTouch: 'DOKUN', sub: 'web & oyun geliştirici',
       names: { about: 'HAKKIMDA', experience: 'DENEYİM', projects: 'PROJELER', skills: 'YETENEKLER', contact: 'İLETİŞİM' },
       short: { about: 'Hakkımda', experience: 'Deneyim', projects: 'Projeler', skills: 'Yetenekler', contact: 'İletişim' },
-      links: { cv: 'CV (PDF)', play: 'Oyunu oyna', code: 'Kaynak kod', mail: 'E-posta', in: 'LinkedIn', gh: 'GitHub' },
+      links: { play: 'Oyunu oyna', code: 'Kaynak kod', mail: 'E-posta', in: 'LinkedIn', gh: 'GitHub' },
       about: {
         name: 'Tuğba Öyküm Çoban', role: 'Web ve oyun geliştirici',
         text: "Trakya Üniversitesi'nde web tasarımı ve kodlama okuyorum, Software Persona'da yazılım geliştirme stajyeriyim. Three.js, WebGL ve Node.js ile tarayıcıda, kurulum gerektirmeden çalışan 3D oyunlar ve etkileşimli deneyimler geliştiriyorum. Şu an içinde dolaştığın bu salon da onlardan biri.",
@@ -49,14 +48,14 @@
       contact: {
         title: 'BİRLİKTE BİR ŞEY YAPALIM',
         text: 'Junior web ve oyun geliştirici pozisyonları ile staj fırsatlarına açığım. En hızlı e-postayla ulaşırsın. Linkler aşağıdaki düğmelerde.',
-        rows: [['E-posta', 'oykumcoban19@gmail.com'], ['LinkedIn', 'Tuğba Öyküm Çoban'], ['GitHub', 'github.com/civcivykm'], ['CV', 'PDF olarak indir']]
+        rows: [['E-posta', 'oykumcoban19@gmail.com'], ['LinkedIn', 'Tuğba Öyküm Çoban'], ['GitHub', 'github.com/civcivykm']]
       }
     },
     en: {
-      hintTouch: 'Portfolio · tap a machine', tagline: 'PORTFOLIO  ·  WEB & GAME DEVELOPER', read: 'Read in large text', press: 'EXPLORE', pressTouch: 'TAP', sub: 'web & game developer',
+      hintTouch: 'Portfolio · swipe and tap', tagline: 'PORTFOLIO  ·  WEB & GAME DEVELOPER', read: 'Read in large text', press: 'EXPLORE', pressTouch: 'TAP', sub: 'web & game developer',
       names: { about: 'ABOUT ME', experience: 'EXPERIENCE', projects: 'PROJECTS', skills: 'SKILLS', contact: 'CONTACT' },
       short: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
-      links: { cv: 'CV (PDF)', play: 'Play the game', code: 'Source code', mail: 'Email', in: 'LinkedIn', gh: 'GitHub' },
+      links: { play: 'Play the game', code: 'Source code', mail: 'Email', in: 'LinkedIn', gh: 'GitHub' },
       about: {
         name: 'Tuğba Öyküm Çoban', role: 'Web & game developer',
         text: 'I study Web Design and Coding at Trakya University and I am a software development intern at Software Persona. I build 3D games and interactive experiences with Three.js, WebGL and Node.js that run in the browser with no installation. The room you are looking at is one of them.',
@@ -81,7 +80,7 @@
       contact: {
         title: "LET'S BUILD SOMETHING",
         text: "I'm open to junior web and game developer roles and internships. Email is the fastest way to reach me. The links are on the buttons below.",
-        rows: [['Email', 'oykumcoban19@gmail.com'], ['LinkedIn', 'Tuğba Öyküm Çoban'], ['GitHub', 'github.com/civcivykm'], ['CV', 'Download as PDF']]
+        rows: [['Email', 'oykumcoban19@gmail.com'], ['LinkedIn', 'Tuğba Öyküm Çoban'], ['GitHub', 'github.com/civcivykm']]
       }
     }
   };
@@ -89,11 +88,11 @@
 
   // left to right; the featured project in the middle
   const CABS = [
-    { id: 'about', color: '#ff5fa2', pages: 2, links: ['cv'] },
+    { id: 'about', color: '#ff5fa2', pages: 2, links: ['in', 'gh'] },
     { id: 'experience', color: '#ffb347', pages: 3, links: [] },
     { id: 'projects', color: '#2ee6d6', pages: 3, links: ['play', 'code'] },
     { id: 'skills', color: '#b49bff', pages: 1, links: [] },
-    { id: 'contact', color: '#5ec8ff', pages: 1, links: ['mail', 'in', 'gh', 'cv'] }
+    { id: 'contact', color: '#5ec8ff', pages: 1, links: ['mail', 'in', 'gh'] }
   ];
 
   /* ===================== renderer ===================== */
@@ -755,10 +754,15 @@
   const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
+  let panX = 0;
+  const PAN_MAX = 4.4;
   function overviewPose() {
     const vf = THREE.MathUtils.degToRad(camera.fov), hh = Math.atan(Math.tan(vf / 2) * camera.aspect);
-    const d = Math.max(7.4, (camera.aspect < 0.8 ? 5.8 : 6.2) / Math.tan(hh));
-    return { pos: new THREE.Vector3(0, 1.8 + d * 0.09, -1.2 + d), target: new THREE.Vector3(0, 1.1, -1.2) };
+    // on a phone the row does not fit: show about three machines and let the visitor swipe sideways
+    const portrait = camera.aspect < 0.8;
+    const d = portrait ? 2.8 / Math.tan(hh) : Math.max(7.4, 6.2 / Math.tan(hh));
+    const px = portrait ? panX : 0;
+    return { pos: new THREE.Vector3(px, 1.8 + d * (portrait ? 0.05 : 0.09), -1.2 + d), target: new THREE.Vector3(px, 1.15, -1.2) };
   }
   function focusPose(i) {
     const c = cabs[i];
@@ -821,6 +825,7 @@
     if (focusI < 0) return;
     unfocusScreen(cabs[focusI]);
     const last = focusI; focusI = -1; mode = 'overview';
+    panX = Math.max(-PAN_MAX, Math.min(PAN_MAX, cabs[last].g.position.x));
     flyTo(overviewPose(), 1000);
     fbar.hidden = true; dock.hidden = false; renderDock();
     const btn = dock.children[last]; if (btn) btn.focus({ preventScroll: true });
@@ -853,12 +858,24 @@
     return h.length ? h[0].object.userData.cab : -1;
   }
   function setHover(i) { hoverI = i; canvas.style.cursor = i >= 0 ? 'pointer' : ''; }
+  let drag = null, dragged = false;
+  canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { drag = { x: e.clientX, x0: e.clientX, id: e.pointerId }; dragged = false; } });
   canvas.addEventListener('pointermove', e => {
-    pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = e.clientY / innerHeight * 2 - 1;
-    if (e.pointerType === 'mouse') { const i = pick(e); setHover(i >= 0 && i !== focusI ? i : -1); }
+    if (e.pointerType === 'mouse') {
+      pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = e.clientY / innerHeight * 2 - 1;
+      const i = pick(e); setHover(i >= 0 && i !== focusI ? i : -1);
+    } else if (drag && e.pointerId === drag.id && mode === 'overview' && !fly && camera.aspect < 0.8) {
+      const dx = e.clientX - drag.x; drag.x = e.clientX;
+      if (Math.abs(e.clientX - drag.x0) > 8) dragged = true;
+      const d = camPos.distanceTo(camTarget), hh = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
+      panX = Math.max(-PAN_MAX, Math.min(PAN_MAX, panX - dx * (2 * d * Math.tan(hh)) / innerWidth));
+      camPos.x = camTarget.x = panX;
+    }
   });
+  const endDrag = () => { drag = null; };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('pointerleave', () => setHover(-1));
-  canvas.addEventListener('click', e => { const i = pick(e); if (i >= 0 && i !== focusI) focusOn(i); });
+  canvas.addEventListener('click', e => { if (dragged) { dragged = false; return; } const i = pick(e); if (i >= 0 && i !== focusI) focusOn(i); });
 
   /* ===================== language, site switching ===================== */
   function relabel() {

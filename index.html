@@ -101,6 +101,9 @@ h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
 footer{padding:28px 0;color:var(--soft);font-size:15px;text-align:center}
 
 @media(max-width:820px){
+  .top .in{gap:8px 12px}
+  .logo{font-size:17px}
+  .logo svg{width:26px;height:26px}
   .hero,.project,.contact .grid{grid-template-columns:minmax(0,1fr)}
   .frame{width:min(280px,78%);order:-1;margin-bottom:12px}
   .top nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
@@ -109,7 +112,7 @@ footer{padding:28px 0;color:var(--soft);font-size:15px;text-align:center}
 }
 
 /* ============ arcade UI ============ */
-#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation;background:#0b0819}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;background:#0b0819}
 .game-ui{color:#fff}
 .hud{position:fixed;z-index:10}
 #brand{left:18px;top:14px;pointer-events:none;font:italic 700 21px "Space Grotesk",sans-serif;letter-spacing:-.01em;text-shadow:0 2px 12px #000a}
@@ -176,7 +179,7 @@ footer{padding:28px 0;color:var(--soft);font-size:15px;text-align:center}
         <p data-i18n="intro">Trakya Üniversitesi'nde web tasarımı ve kodlama okuyorum; Software Persona'da yazılım geliştirme stajyeriyim. Yazılımdan önce e-ticaret ve müşteri deneyiminde çalıştım, bu yüzden hep kullanıcının ekranda ne yaşadığını düşünürüm.</p>
         <div class="cta">
           <a class="btn pri" href="#s-projects" data-i18n="see_projects">Projelerimi gör</a>
-          <a class="btn" id="cvBtn" href="cv-tr.pdf" target="_blank" rel="noopener" data-i18n="cv">CV'yi aç</a>
+          <a class="btn" href="#s-contact" data-i18n="cta_contact">İletişime geç</a>
         </div>
       </div>
       <div class="frame">
@@ -253,7 +256,7 @@ const EN = {
   n_projects: 'Projects', n_exp: 'Experience', n_skills: 'Skills', n_contact: 'Contact', to_game: 'Enter 3D view',
   hi: "Hi, I'm", role: 'I build 3D games and web experiences that run in the browser.',
   intro: 'I study Web Design and Coding at Trakya University and I am a software development intern at Software Persona. Before software I worked in e-commerce and customer experience, so I always think about what the user actually sees on screen.',
-  see_projects: 'See my projects', cv: 'Open CV',
+  see_projects: 'See my projects', cta_contact: 'Get in touch',
   projects_t: 'Featured project', projects_p: 'This site is a project too: use "Enter 3D view" at the top to explore the portfolio as a 3D game lounge.',
   ar_p: 'A 3D endless runner inspired by the Adventure Time universe, playable in the browser. I turned a Three.js-based runner foundation into a full-stack product.',
   ar_1: 'New theme, character and voxel models', ar_2: 'REST API with Express + SQLite, accounts with bcrypt and JWT', ar_3: 'Online leaderboard, live on Render',
@@ -282,7 +285,6 @@ const APP = window.APP = {
     els.forEach(el => { const v = d[el.dataset.i18n]; if (v) el.textContent = v; });
     document.documentElement.lang = l;
     ['langG', 'langS'].forEach(id => { document.getElementById(id).textContent = l === 'en' ? 'TR' : 'EN'; });
-    document.getElementById('cvBtn').href = l === 'en' ? 'cv-en.pdf' : 'cv-tr.pdf';
     listeners.forEach(fn => fn(l));
     try { localStorage.setItem('lang', l); } catch (e) {}
   },
