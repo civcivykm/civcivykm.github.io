@@ -343,7 +343,6 @@
       const bez = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.64), boxArtMat((x, w, h) => {
         x.fillStyle = '#0c0a14'; x.fillRect(0, 0, w, h);
         ['#ff5fa2', '#ffd166', '#2ee6d6'].forEach((c, i) => { x.strokeStyle = c; x.lineWidth = 6; x.strokeRect(10 + i * 12, 10 + i * 12, w - 20 - i * 24, h - 20 - i * 24); });
-        x.font = '600 22px Rubik, sans-serif'; x.fillStyle = '#ffd166'; x.textAlign = 'center'; x.fillText('1 OR 2 PLAYERS', w / 2, h - 20);
       }, 512, 364));
       bez.position.set(0, 1.4, 0.292); bez.rotation.x = -tilt; g.add(bez);
       const S = makeScreen(g, 0.7, 0.525, 0, 1.41, 0.293, -tilt);
@@ -427,7 +426,7 @@
         x.fillStyle = '#2a1656'; x.fillRect(0, 0, w, h);
         const cs = ['#ff5fa2', '#ffb347', '#2ee6d6', '#b49bff', '#5ec8ff'];
         for (let i = 0; i < 30; i++) { const c = cs[i % 5], bx = (rnd() * 12 | 0) * 42, by = h * 0.45 + (rnd() * 6 | 0) * 42; x.fillStyle = c; x.fillRect(bx + 3, by + 3, 36, 36); x.fillStyle = '#ffffff40'; x.fillRect(bx + 3, by + 3, 36, 6); }
-        logo(x, 'BLOCK STACK', w / 2, h * 0.24, 76, 0, '#ffffff', '#120a24');
+        logo(x, 'BLOCK STACK', w / 2, h * 0.24, 58, 0, '#ffffff', '#120a24');
       });
       const top = gloss(0x0c0b12, 0.2);
       const body = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.66, 0.94), [sideArt, sideArt, top, top, sideArt, sideArt]);
