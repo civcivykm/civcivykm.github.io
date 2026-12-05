@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuğba Öyküm Çoban</title>
+<meta name="description" content="Tuğba Öyküm Çoban — web ve oyun geliştirici. Three.js, WebGL ve Node.js ile tarayıcıda çalışan 3D deneyimler. Portfolyo, 3D bir atari salonu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%2218%22 width=%2224%22 height=%2210%22 rx=%224%22 fill=%22%238b5cf6%22/%3E%3Crect x=%2214.5%22 y=%228%22 width=%223%22 height=%2212%22 fill=%22%231b1530%22/%3E%3Ccircle cx=%2216%22 cy=%227%22 r=%225%22 fill=%22%23ff4f9a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm and professional on the page, playful in the arcade
+   IDEA   a small retro arcade: each cabinet is one part of the CV; the page is for people in a hurry
+   PICTURE the live 3D arcade; on the page, the gameplay video of Adventure Run
+   COLOUR night-purple base, neon pink for actions, cyan and yellow as second voices; a light version for daytime readers
+   TYPE   Space Grotesk (italic in the arcade) for headings, Rubik for reading
+   LAYOUT hero with text and photo, one featured project, a timeline, skill cards, a gradient contact band */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#0f0b1e);--band:light-dark(#f3efff,#150f29);--card:light-dark(#ffffff,#1c1533);--ink:light-dark(#1b1530,#f1edff);--soft:light-dark(#5d5677,#b3a9cf);--line:light-dark(#e6e0f5,#2c2348);--pink:#ff4f9a;--pinkd:light-dark(#d6246f,#ff6aab);--cyan:#22d3ee;--yellow:#ffd23f;--violet:#8b5cf6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:"Space Grotesk",Rubik,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;font:600 16px Rubik,sans-serif;text-decoration:none;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.pri:hover{box-shadow:0 4px 0 var(--pinkd)}
+.btn.sm{min-height:42px;padding:6px 16px;font-size:15px}
+
+/* ============ classic site ============ */
+#site{position:fixed;inset:0;overflow-y:auto;z-index:50;background:var(--bg);display:none;scroll-behavior:smooth}
+.site #site{display:block}
+.site #scene,.site .game-ui{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px 24px;padding:12px max(4vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.logo svg{width:30px;height:30px}
+.top nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--soft);font-weight:500;padding:6px 0}
+.top nav a:hover{color:var(--ink)}
+.tbtns{display:flex;gap:8px}
+.icon{min-width:42px;min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+section{padding-block:clamp(56px,8vw,104px)}
+section.alt{background:var(--band)}
+.kicker{font:600 14px Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pinkd);margin:0 0 10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:18px;max-width:60ch;margin:0 0 36px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(44px,7vw,100px)}
+.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.98;letter-spacing:-.035em}
+.hero h1 span{background:linear-gradient(90deg,var(--pink),#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(20px,2.2vw,24px);font-weight:500;margin:18px 0 12px}
+.hero p{color:var(--soft);max-width:54ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.frame{position:relative;justify-self:center;width:min(380px,100%)}
+.frame img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:26px;box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--pink),18px 18px 0 9px var(--cyan)}
+.badge{position:absolute;font:500 15px "Space Grotesk",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 14px;border-radius:99px;box-shadow:0 8px 24px -10px #0006;white-space:nowrap}
+.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.b1{left:-22px;top:12%;--c:var(--pink)}.b2{right:-18px;top:50%;--c:var(--cyan)}.b3{left:12%;bottom:-20px;--c:var(--yellow)}
+
+.project{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,28px);box-shadow:0 24px 60px -36px #2a0a4a99}
+.screen{border-radius:16px;padding:10px;background:#120c26;box-shadow:inset 0 0 0 2px #2c2348,0 0 0 1px #0003}
+.project video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#120c26}
+.project h3{font-size:32px;margin-bottom:10px}
+.project p{color:var(--soft);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.tags li{font-size:14px;font-weight:500;background:var(--band);border:1px solid var(--line);padding:3px 11px;border-radius:99px}
+.checks{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:6px}
+.checks li{padding-left:26px;position:relative}
+.checks li::before{content:"";position:absolute;left:3px;top:.5em;width:11px;height:11px;border-radius:3px;background:var(--pink)}
+
+.tl{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:20px}
+.tl::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-left:44px;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 24px}
+.tl li::before{content:"";position:absolute;left:2px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--c)}
+.tl .when{font-weight:600;color:var(--soft);white-space:nowrap}
+.tl h3{font-size:21px}
+.tl .org{color:var(--pinkd);font-weight:600;margin:2px 0 6px}
+.tl p{margin:0;color:var(--soft)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5em,1fr));gap:16px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:4px solid var(--c)}
+.sk h3{font-size:20px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-size:15px;font-weight:500;padding:5px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+
+.contact{background:linear-gradient(120deg,#2a1458,#b8357a 55%,#ff8c4a);color:#fff;padding-block:clamp(56px,8vw,96px)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{color:#fff}
+.contact p{color:#f5e9ff;max-width:48ch}
+.links{display:grid;gap:10px}
+.lnk{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:center;background:#ffffff1c;border:1px solid #ffffff40;padding:14px 18px;text-decoration:none;border-radius:14px}
+.lnk:hover{background:#ffffff30}
+.lnk span{opacity:.85}
+.lnk b{font-weight:600;overflow-wrap:anywhere}
+footer{padding:28px 0;color:var(--soft);font-size:15px;text-align:center}
+
+@media(max-width:820px){
+  .hero,.project,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .frame{width:min(280px,78%);order:-1;margin-bottom:12px}
+  .top nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .top nav a{flex:none}
+  .tl li{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ============ arcade UI ============ */
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation;background:#0b0819}
+.game-ui{color:#fff}
+.hud{position:fixed;z-index:10}
+#brand{left:18px;top:14px;pointer-events:none;font:italic 700 21px "Space Grotesk",sans-serif;letter-spacing:-.01em;text-shadow:0 2px 12px #000a}
+#brand small{display:block;font:500 13px Rubik,sans-serif;letter-spacing:.06em;text-shadow:0 1px 2px #000;opacity:.9}
+.topr{position:fixed;right:12px;top:12px;z-index:12;display:flex;gap:8px}
+.gbtn{min-width:44px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff38;background:#160f2ccc;color:#fff;font:600 15px Rubik,sans-serif;backdrop-filter:blur(8px);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.gbtn:hover{background:#2a1d52;border-color:#ffffff70}
+.gbtn i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.gbtn.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px -4px var(--c)}
+.gbtn.pri{background:var(--pink);border-color:var(--pink)}
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:12;display:flex;gap:8px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;padding:4px}
+.fbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:13;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px)}
+.fbar[hidden],.dock[hidden],.gbtn[hidden],.pg[hidden],.sep[hidden]{display:none}
+.pg{font:500 15px "Space Grotesk",sans-serif;min-width:3.4em;text-align:center;text-shadow:0 1px 2px #000}
+.fbar .sep{width:1px;height:28px;background:#ffffff38}
+.dock .gbtn b{display:none;font:500 13px "Space Grotesk",sans-serif}
+@media(max-width:600px){#brand{font-size:17px}#brand small{font-size:13px}.gbtn{padding:0 11px;font-size:14px}.dock .gbtn span{display:none}.dock .gbtn{min-width:54px}.dock .gbtn b{display:inline}}
+</style>
+
+</head>
+<body>
+
+<!-- ======================= 3D arcade ======================= -->
+<canvas id="scene" aria-label="3D portfolyo salonu"></canvas>
+<div class="game-ui">
+  <div class="hud" id="brand"><span>Tuğba Öyküm Çoban</span><small id="hint" data-i18n="g_hint">Portfolyo · bir makineye tıkla</small></div>
+  <div class="topr">
+    <button class="gbtn" id="langG" type="button">EN</button>
+    <button class="gbtn" id="toSite" type="button" data-i18n="to_site">Klasik site</button>
+  </div>
+  <nav class="dock" id="dock" aria-label="Bölümler"></nav>
+  <div class="fbar" id="fbar" hidden>
+    <button class="gbtn" id="backBtn" type="button" data-i18n="back">← Salona dön</button>
+    <span class="sep"></span>
+    <button class="gbtn" id="prevBtn" type="button" aria-label="Önceki sayfa">◀</button>
+    <span class="pg" id="pg">1 / 1</span>
+    <button class="gbtn" id="nextBtn" type="button" aria-label="Sonraki sayfa">▶</button>
+    <span id="flinks" style="display:contents"></span>
+  </div>
+</div>
+
+<!-- ======================= classic site ======================= -->
+<div id="site">
+  <header class="top"><div class="in">
+    <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="24" height="10" rx="4" fill="#8b5cf6"/><rect x="14.5" y="8" width="3" height="12" fill="currentColor"/><circle cx="16" cy="7" r="5" fill="#ff4f9a"/><circle cx="23" cy="23" r="2" fill="#22d3ee"/></svg>Öyküm Çoban</a>
+    <nav aria-label="Bölümler">
+      <a href="#s-projects" data-i18n="n_projects">Projeler</a>
+      <a href="#s-experience" data-i18n="n_exp">Deneyim</a>
+      <a href="#s-skills" data-i18n="n_skills">Yetenekler</a>
+      <a href="#s-contact" data-i18n="n_contact">İletişim</a>
+    </nav>
+    <div class="tbtns">
+      <button class="icon" id="langS" type="button">EN</button>
+      <button class="btn pri sm" id="toGame" type="button" data-i18n="to_game">3D salona gir</button>
+    </div>
+  </div></header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker" data-i18n="hi">Merhaba, ben</p>
+        <h1>Tuğba Öyküm <span>Çoban</span></h1>
+        <p class="role" data-i18n="role">Tarayıcıda çalışan 3D oyunlar ve web deneyimleri geliştiriyorum.</p>
+        <p data-i18n="intro">Trakya Üniversitesi'nde web tasarımı ve kodlama okuyorum; Software Persona'da yazılım geliştirme stajyeriyim. Yazılımdan önce e-ticaret ve müşteri deneyiminde çalıştım, bu yüzden hep kullanıcının ekranda ne yaşadığını düşünürüm.</p>
+        <div class="cta">
+          <a class="btn pri" href="#s-projects" data-i18n="see_projects">Projelerimi gör</a>
+          <a class="btn" id="cvBtn" href="cv-tr.pdf" target="_blank" rel="noopener" data-i18n="cv">CV'yi aç</a>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="photo.jpg" alt="Tuğba Öyküm Çoban" width="480" height="480">
+        <span class="badge b1">Three.js</span><span class="badge b2">Node.js</span><span class="badge b3">WebGL</span>
+      </div>
+    </div>
+
+    <section class="alt" id="s-projects"><div class="wrap">
+      <h2 data-i18n="projects_t">Öne çıkan proje</h2>
+      <p class="lead" data-i18n="projects_p">Bu sitenin kendisi de bir proje: üstteki "3D salona gir" düğmesiyle portfolyoyu 3D bir oyun salonu olarak gezebilirsin.</p>
+      <article class="project">
+        <div class="screen"><video src="adventure-run.mp4" poster="adventure-run-poster.jpg" autoplay muted loop playsinline aria-label="Adventure Run oynanış videosu"></video></div>
+        <div>
+          <h3>Adventure Run</h3>
+          <p data-i18n="ar_p">Adventure Time evreninden ilham alan, tarayıcıda oynanan 3D sonsuz koşu oyunu. Three.js tabanlı bir koşu oyunu altyapısını full-stack bir ürüne dönüştürdüm.</p>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>MagicaVoxel</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li></ul>
+          <ul class="checks">
+            <li data-i18n="ar_1">Yeni tema, karakter ve voxel modeller</li>
+            <li data-i18n="ar_2">Express + SQLite ile REST API, bcrypt ve JWT ile hesaplar</li>
+            <li data-i18n="ar_3">Çevrimiçi liderlik tablosu, Render'da canlı</li>
+          </ul>
+          <div class="cta">
+            <a class="btn pri" href="https://adventure-run.onrender.com" target="_blank" rel="noopener" data-i18n="play_game">Oyunu oyna</a>
+            <a class="btn" href="https://github.com/civcivykm/adventure_run" target="_blank" rel="noopener" data-i18n="code">Kaynak kod</a>
+          </div>
+        </div>
+      </article>
+    </div></section>
+
+    <section id="s-experience"><div class="wrap">
+      <h2 data-i18n="exp_t">Deneyim ve eğitim</h2>
+      <p class="lead" data-i18n="exp_p">E-ticaretten müşteri deneyimine, oradan yazılıma uzanan bir yol.</p>
+      <ol class="tl">
+        <li style="--c:#ff4f9a"><span class="when" data-i18n="d1">2026 – devam</span><div><h3 data-i18n="t1">Yazılım Geliştirme Stajyeri</h3><div class="org">Software Persona · TNC Group</div><p data-i18n="p1">Uzaktan eğitim stajı: SQL ve veritabanı, JavaScript, Figma ile UI/UX ve mobil uygulama geliştirme; gerçek senaryolu ekip projeleri.</p></div></li>
+        <li style="--c:#22d3ee"><span class="when" data-i18n="d2">Eyl 2024 – devam</span><div><h3 data-i18n="t2">Web Tasarımı ve Kodlama</h3><div class="org">Trakya Üniversitesi</div><p data-i18n="p2">Arayüz tasarımı, modern web standartları ve full-stack projeler.</p></div></li>
+        <li style="--c:#ffd23f"><span class="when" data-i18n="d3">Tem 2023 – Tem 2026</span><div><h3 data-i18n="t3">Müşteri Temsilcisi</h3><div class="org">Turkcell Global Bilgi</div><p data-i18n="p3">Galatasaray'ın online satış kanalları (gsstore.org, Trendyol, Hepsiburada) için telefon ve yazılı destek verdim, sorunları çözüp süreçleri takip ettim.</p></div></li>
+        <li style="--c:#8b5cf6"><span class="when" data-i18n="d4">Eyl 2021 – Şub 2022</span><div><h3 data-i18n="t4">Grafik Tasarım ve E-Ticaret Stajyeri</h3><div class="org">Motiker</div><p data-i18n="p4">Motosiklet kaplama ve T-shirt grafikleri, motiker.com ve pazaryeri operasyonları.</p></div></li>
+        <li style="--c:#94a3b8"><span class="when" data-i18n="d5">Eyl 2018 – Haz 2022</span><div><h3 data-i18n="t5">E-Ticaret Operasyon Sorumlusu</h3><div class="org">Balkan E-Ticaret</div><p data-i18n="p5">Ev tekstili mağazaları: ürün listeleme, stok, fiyatlandırma, sipariş ve iade süreçleri.</p></div></li>
+      </ol>
+    </div></section>
+
+    <section class="alt" id="s-skills"><div class="wrap">
+      <h2 data-i18n="skills_t">Yetenekler</h2>
+      <p class="lead" data-i18n="skills_p">Projelerimde gerçekten kullandığım araçlar.</p>
+      <div class="skills">
+        <div class="sk" style="--c:#ffd23f"><h3><span data-i18n="g1">Frontend ve 3D</span></h3><ul class="chips"><li>JavaScript</li><li>Three.js</li><li>WebGL</li><li>HTML5</li><li>CSS3</li><li>Phaser.js</li><li>Vite</li></ul></div>
+        <div class="sk" style="--c:#22d3ee"><h3>Backend</h3><ul class="chips"><li>Node.js</li><li>Express.js</li><li>SQLite</li><li>SQL</li><li>REST API</li><li>JWT</li><li>Firebase</li></ul></div>
+        <div class="sk" style="--c:#8b5cf6"><h3><span data-i18n="g3">Tasarım ve araçlar</span></h3><ul class="chips"><li>MagicaVoxel</li><li>Figma</li><li>Git &amp; GitHub</li><li>Render</li><li>CapCut</li></ul></div>
+        <div class="sk" style="--c:#ff4f9a"><h3><span data-i18n="g4">İnsan tarafı</span></h3><ul class="chips"><li data-i18n="s1">Problem çözme</li><li data-i18n="s2">Müşteri iletişimi</li><li data-i18n="s3">Takım çalışması</li><li data-i18n="s4">Hızlı adaptasyon</li></ul></div>
+      </div>
+    </div></section>
+
+    <section class="contact" id="s-contact"><div class="wrap grid">
+      <div>
+        <h2 data-i18n="contact_t">Birlikte bir şey yapalım</h2>
+        <p data-i18n="contact_p">Junior web ve oyun geliştirici pozisyonları ile staj fırsatlarına açığım. En hızlı e-postayla ulaşırsın.</p>
+      </div>
+      <div class="links">
+        <a class="lnk" href="mailto:oykumcoban19@gmail.com"><span data-i18n="email">E-posta</span><b>oykumcoban19@gmail.com</b></a>
+        <a class="lnk" href="https://www.linkedin.com/in/tu%C4%9Fba-%C3%B6yk%C3%BCm-%C3%A7oban-81a028335/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Tuğba Öyküm Çoban</b></a>
+        <a class="lnk" href="https://github.com/civcivykm" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/civcivykm</b></a>
+      </div>
+    </div></section>
+  </main>
+  <footer>© 2026 Tuğba Öyküm Çoban · <span data-i18n="foot">Bu site Three.js ile elle yapıldı.</span></footer>
+</div>
+
+<script>
+{
+/* ======================= shared page logic: language, modes ======================= */
+const EN = {
+  g_hint: 'Portfolio · click a machine', to_site: 'Classic site', back: '← Back to the hall',
+  n_projects: 'Projects', n_exp: 'Experience', n_skills: 'Skills', n_contact: 'Contact', to_game: 'Enter 3D view',
+  hi: "Hi, I'm", role: 'I build 3D games and web experiences that run in the browser.',
+  intro: 'I study Web Design and Coding at Trakya University and I am a software development intern at Software Persona. Before software I worked in e-commerce and customer experience, so I always think about what the user actually sees on screen.',
+  see_projects: 'See my projects', cv: 'Open CV',
+  projects_t: 'Featured project', projects_p: 'This site is a project too: use "Enter 3D view" at the top to explore the portfolio as a 3D game lounge.',
+  ar_p: 'A 3D endless runner inspired by the Adventure Time universe, playable in the browser. I turned a Three.js-based runner foundation into a full-stack product.',
+  ar_1: 'New theme, character and voxel models', ar_2: 'REST API with Express + SQLite, accounts with bcrypt and JWT', ar_3: 'Online leaderboard, live on Render',
+  play_game: 'Play the game', code: 'Source code',
+  exp_t: 'Experience & education', exp_p: 'A path from e-commerce to customer experience, and from there to software.',
+  d1: '2026 – now', t1: 'Software Development Intern', p1: 'Remote training internship: SQL and databases, JavaScript, UI/UX with Figma and mobile development; team projects on real scenarios.',
+  d2: 'Sep 2024 – now', t2: 'Web Design and Coding', p2: 'Interface design, modern web standards and full-stack projects.',
+  d3: 'Jul 2023 – Jul 2026', t3: 'Customer Representative', p3: "Phone and written support for Galatasaray's online sales channels (gsstore.org, Trendyol, Hepsiburada): solving problems and following up cases.",
+  d4: 'Sep 2021 – Feb 2022', t4: 'Graphic Design & E-Commerce Intern', p4: 'Motorcycle wrap and T-shirt graphics, motiker.com and marketplace operations.',
+  d5: 'Sep 2018 – Jun 2022', t5: 'E-Commerce Operations Officer', p5: 'Home-textile stores: listings, stock, pricing, orders and returns.',
+  skills_t: 'Skills', skills_p: 'The tools I actually use in my projects.', g1: 'Frontend & 3D', g3: 'Design & tools', g4: 'People side',
+  s1: 'Problem solving', s2: 'Customer communication', s3: 'Teamwork', s4: 'Fast adaptation',
+  contact_t: "Let's build something", contact_p: "I'm open to junior web and game developer roles and internships. Email is the fastest way to reach me.",
+  email: 'Email', foot: 'This site was hand-built with Three.js.'
+};
+const TR = {};
+const els = [...document.querySelectorAll('[data-i18n]')];
+els.forEach(el => { TR[el.dataset.i18n] = el.textContent; });
+const listeners = [];
+const APP = window.APP = {
+  lang: 'tr',
+  onLang(fn) { listeners.push(fn); },
+  setLang(l) {
+    APP.lang = l;
+    const d = l === 'en' ? EN : TR;
+    els.forEach(el => { const v = d[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.documentElement.lang = l;
+    ['langG', 'langS'].forEach(id => { document.getElementById(id).textContent = l === 'en' ? 'TR' : 'EN'; });
+    document.getElementById('cvBtn').href = l === 'en' ? 'cv-en.pdf' : 'cv-tr.pdf';
+    listeners.forEach(fn => fn(l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  },
+  showSite(anchor) {
+    document.body.classList.add('site');
+    if (APP.onSite) APP.onSite();
+    const site = document.getElementById('site');
+    const target = anchor && document.getElementById(anchor);
+    site.scrollTop = target ? target.offsetTop - 70 : 0;
+    try { history.replaceState(null, '', '#site'); } catch (e) {}
+  },
+  showGame() {
+    document.body.classList.remove('site');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (APP.onGame) APP.onGame();
+  }
+};
+document.getElementById('langG').addEventListener('click', () => APP.setLang(APP.lang === 'en' ? 'tr' : 'en'));
+document.getElementById('langS').addEventListener('click', () => APP.setLang(APP.lang === 'en' ? 'tr' : 'en'));
+document.getElementById('toSite').addEventListener('click', () => APP.showSite());
+document.getElementById('toGame').addEventListener('click', () => APP.showGame());
+if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) {}
+APP.setLang(saved === 'en' || (!saved && !navigator.language.toLowerCase().startsWith('tr')) ? 'en' : 'tr');
+if (location.hash === '#site') APP.showSite();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="arcade.js"></script>
+</body>
+</html>
